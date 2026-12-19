@@ -18,7 +18,7 @@
     <linkfile src="abi" dest="build/abi" />
     <linkfile src="static_analysis" dest="build/static_analysis" />
   </project>
-  <project path="common" name="kernel/common" revision="6f2f96be86b93de6ed58a2c46b456fb49734c382" clone-depth="1">
+  <project path="common" name="kernel/common" revision="f4321180a3973d19b626b3eef51871199e4e1fac" clone-depth="1">
     <linkfile src="." dest=".source_date_epoch_dir" />
   </project>
 

@@ -43,8 +43,8 @@ verify_config() {
     require_line "$config" 'CONFIG_EXT4_FS=y'
     require_line "$config" 'CONFIG_LTO=y'
     require_line "$config" 'CONFIG_LTO_CLANG=y'
-    require_line "$config" 'CONFIG_LTO_CLANG_THIN=y'
-    require_line "$config" '# CONFIG_LTO_CLANG_FULL is not set'
+    require_line "$config" '# CONFIG_LTO_CLANG_THIN is not set'
+    require_line "$config" 'CONFIG_LTO_CLANG_FULL=y'
   fi
 }
 

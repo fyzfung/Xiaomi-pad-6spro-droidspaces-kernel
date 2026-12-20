@@ -20,6 +20,21 @@ jobs:
           sudo apt-get install --yes \
             bc bison build-essential curl file flex git jq openssl patch perl repo rsync unzip zip
 
+      - name: Enable swap for Full LTO
+        run: |
+          free -h
+          df -h
+          SWAP_DIR="/mnt"
+          if [ ! -d "$SWAP_DIR" ] || [ "$(df -Pm "$SWAP_DIR" | awk 'NR==2{print $4}')" -lt 20480 ]; then
+            SWAP_DIR="/"
+          fi
+          SWAP_FILE="${SWAP_DIR%/}/swapfile_lto"
+          sudo fallocate -l 16G "$SWAP_FILE" || sudo dd if=/dev/zero of="$SWAP_FILE" bs=1M count=16384
+          sudo chmod 600 "$SWAP_FILE"
+          sudo mkswap "$SWAP_FILE"
+          sudo swapon "$SWAP_FILE"
+          free -h
+
       - name: Build artifact
         env:
           GITHUB_TOKEN: ${{ github.token }}
